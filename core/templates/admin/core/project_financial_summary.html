@@ -1,0 +1,41 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+<h1>Project Financial Summary</h1>
+
+<table style="width:100%; border-collapse:collapse;" border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>Project</th>
+            <th>Material Cost</th>
+            <th>Material Paid</th>
+            <th>Labour Cost</th>
+            <th>Labour Paid</th>
+            <th>Total Cost</th>
+            <th>Total Paid</th>
+            <th>Outstanding</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for project in projects %}
+        <tr>
+            <td>{{ project.reference }}</td>
+            <td>₹{{ project.financial.material_cost|floatformat:2 }}</td>
+            <td>₹{{ project.financial.material_paid|floatformat:2 }}</td>
+            <td>₹{{ project.financial.labour_cost|floatformat:2 }}</td>
+            <td>₹{{ project.financial.labour_paid|floatformat:2 }}</td>
+            <td>₹{{ project.financial.total_cost|floatformat:2 }}</td>
+            <td>₹{{ project.financial.total_paid|floatformat:2 }}</td>
+            <td>₹{{ project.financial.outstanding|floatformat:2 }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8">No approved projects found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

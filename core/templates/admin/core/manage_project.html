@@ -1,0 +1,155 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+<style>
+.project-container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.project-box {
+    padding: 15px;
+    background: #f5f7fa;
+    border-radius: 8px;
+}
+
+.project-box h3 {
+    color: #198754;
+}
+
+.report-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f5f7fa;
+    border-radius: 8px;
+}
+
+.status {
+    color: #198754;
+    font-weight: bold;
+}
+</style>
+
+<div class="project-container">
+
+    <h1>Project Management</h1>
+
+    <h2>{{ quotation.reference }}</h2>
+
+    <div class="project-grid">
+
+        <div class="project-box">
+            <h3>Customer</h3>
+            <p>{{ quotation.customer_name }}</p>
+        </div>
+
+        <div class="project-box">
+            <h3>Phone</h3>
+            <p>{{ quotation.phone }}</p>
+        </div>
+
+        <div class="project-box">
+            <h3>City</h3>
+            <p>{{ quotation.city }}</p>
+        </div>
+
+        <div class="project-box">
+            <h3>System Type</h3>
+            <p>{{ quotation.get_system_type_display }}</p>
+        </div>
+
+        <div class="project-box">
+            <h3>Capacity</h3>
+            <p>{{ quotation.capacity_kw }} kW</p>
+        </div>
+
+        <div class="project-box">
+            <h3>Project Cost</h3>
+            <p>₹ {{ quotation.project_cost|floatformat:2 }}</p>
+        </div>
+
+        <div class="project-box">
+            <h3>Approval</h3>
+            <p class="status">{{ quotation.get_approval_status_display }}</p>
+        </div>
+
+        <div class="project-box">
+            <h3>Project Status</h3>
+            <p>{{ quotation.project_status }}</p>
+        </div>
+
+    </div>
+
+    <div class="report-section">
+
+        <h2>Joint Inspection Report (JIR)</h2>
+
+        {% if quotation.inspection_report %}
+
+            <p>Inspection Date: {{ quotation.inspection_report.inspection_date }}</p>
+
+            <p>Inspector: {{ quotation.inspection_report.inspector_name }}</p>
+
+            <p>Remarks: {{ quotation.inspection_report.inspection_remarks }}</p>
+
+            <a href="{% url 'admin:core_jointinspectionreport_change' quotation.inspection_report.pk %}">
+                View JIR
+            </a>
+
+        {% else %}
+
+            <p>No Joint Inspection Report created yet.</p>
+
+            <a href="{% url 'admin:core_jointinspectionreport_add' %}?quotation={{ quotation.pk }}">
+                Create JIR
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="report-section">
+
+        <h2>Project Completion Report (PCR)</h2>
+
+        {% if quotation.completion_report %}
+
+            <p>Financial Year: {{ quotation.completion_report.financial_year }}</p>
+
+            <p>Installation Date: {{ quotation.completion_report.installation_date|default:"Not updated" }}</p>
+
+            <p>Commissioning Date: {{ quotation.completion_report.commissioning_date|default:"Not updated" }}</p>
+
+            <a href="{% url 'admin:core_projectcompletionreport_change' quotation.completion_report.pk %}">
+                View PCR
+            </a>
+
+        {% else %}
+
+            <p>No Project Completion Report created yet.</p>
+
+            <a href="{% url 'admin:core_projectcompletionreport_add' %}?quotation={{ quotation.pk }}">
+                Create PCR
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <br>
+
+    <a href="{% url 'admin:core_approved_projects' %}" class="button">
+        Back to Approved Projects
+    </a>
+
+</div>
+
+{% endblock %}
